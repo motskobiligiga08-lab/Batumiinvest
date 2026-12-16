@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <title>განცხადების დამატება</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    input, select, textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+    button { background: #245B8F; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; }
+    a { color: #245B8F; }
+  </style>
+</head>
+<body>
+  <h1>დაამატე განცხადება</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">გამოქვეყნება</button>
+  </form>
+  <p><a href="/">← უკან მთავარ გვერდზე</a></p>
+</body>
+</html>
