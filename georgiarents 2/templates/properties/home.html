@@ -3,34 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Georgia Rents — გასაქირავებელი ქონება</title>
+  <title>Georgia Rents — პრემიუმ გაქირავება საქართველოში</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7fa; color: #1a1a1a; }
-    header { background: #fff; padding: 16px 24px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 700; font-size: 20px; color: #245B8F; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
-    h1 { margin: 0 0 8px; font-size: 32px; }
-    .sub { color: #6B7785; margin-bottom: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .card img { width: 100%; height: 200px; object-fit: cover; }
-    .card-body { padding: 16px; }
-    .district { color: #245B8F; font-size: 13px; font-weight: 600; }
-    .price { font-size: 20px; font-weight: 700; color: #245B8F; margin-top: 8px; }
-    .add-btn { display: inline-block; background: #245B8F; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; margin-bottom: 20px; }
-    .empty { text-align: center; padding: 60px 20px; color: #6B7785; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    header { background: rgba(15,23,42,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 50; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 800; font-size: 24px; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    nav a { margin-left: 32px; text-decoration: none; color: #cbd5e1; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: white; }
+    .hero { padding: 120px 32px 80px; text-align: center; background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%); }
+    .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; background: linear-gradient(90deg, #fff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 22px; color: #94a3b8; max-width: 720px; margin: 0 auto 40px; }
+    .btn { display: inline-block; padding: 16px 32px; border-radius: 12px; font-weight: 600; text-decoration: none; margin: 0 8px; transition: all 0.2s; }
+    .btn-primary { background: #3b82f6; color: white; }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+    .btn-secondary { background: transparent; border: 1px solid #334155; color: white; }
+    .btn-secondary:hover { background: #1e293b; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 80px 32px; }
+    .section-title { font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+    .section-sub { color: #94a3b8; font-size: 18px; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 32px; }
+    .card { background: #1e293b; border-radius: 20px; overflow: hidden; border: 1px solid #334155; transition: all 0.3s; }
+    .card:hover { transform: translateY(-8px); border-color: #3b82f6; box-shadow: 0 20px 40px rgba(59,130,246,0.15); }
+    .card img { width: 100%; height: 240px; object-fit: cover; }
+    .card-body { padding: 24px; }
+    .district { color: #60a5fa; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .price { font-size: 28px; font-weight: 800; margin-top: 16px; color: white; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 40px; }
+    .feature { background: #1e293b; padding: 32px; border-radius: 16px; border: 1px solid #334155; }
+    .feature h3 { margin-bottom: 12px; font-size: 20px; }
+    footer { background: #020617; padding: 60px 32px; text-align: center; color: #64748b; border-top: 1px solid #1e293b; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">GEORGIA RENTS</div>
-    <a href="/admin/" style="color:#245B8F;">ადმინ პანელი</a>
+    <div class="header-inner">
+      <div class="brand">GEORGIA RENTS</div>
+      <nav>
+        <a href="#properties">განცხადებები</a>
+        <a href="/add/">დაამატე განცხადება</a>
+        <a href="/admin/">ადმინ პანელი</a>
+      </nav>
+    </div>
   </header>
-  <div class="wrap">
-    <h1>გასაქირავებელი ქონება</h1>
-    <p class="sub">მხოლოდ გაქირავება · საქართველო</p>
-    <a class="add-btn" href="/add/">+ დაამატე განცხადება</a>
+
+  <section class="hero">
+    <h1>იპოვე იდეალური<br>საცხოვრებელი საქართველოში</h1>
+    <p>პრემიუმ ბინები, ვილები და კომერციული ფართები გასაქირავებლად. გამჭვირვალე ფასები და პირდაპირი კონტაქტი.</p>
+    <a class="btn btn-primary" href="#properties">ნახე განცხადებები</a>
+    <a class="btn btn-secondary" href="/add/">განათავსე შენი</a>
+  </section>
+
+  <div class="wrap" id="properties">
+    <h2 class="section-title">რჩეული განცხადებები</h2>
+    <p class="section-sub">მხოლოდ გაქირავება · აქტუალური შეთავაზებები</p>
 
     {% if listings %}
     <div class="grid">
@@ -39,22 +67,43 @@
         {% if p.image %}
           <img src="{{ p.image }}" alt="{{ p.title }}">
         {% else %}
-          <div style="height:200px;background:#e3e8ee;display:grid;place-items:center;color:#6B7785;">ფოტო არ არის</div>
+          <div style="height:240px;background:#334155;display:grid;place-items:center;color:#94a3b8;">ფოტო არ არის</div>
         {% endif %}
         <div class="card-body">
           <div class="district">{{ p.district }}</div>
-          <h3 style="margin:6px 0;">{{ p.title }}</h3>
-          <div style="font-size:14px;color:#6B7785;">{{ p.area }} მ² · {{ p.rooms }} ოთახი</div>
-          <div class="price">{{ p.price }}$ / თვე</div>
+          <h3 style="margin:12px 0 8px;font-size:22px;color:white;">{{ p.title }}</h3>
+          <div style="color:#94a3b8;">{{ p.area }} მ² · {{ p.rooms }} · {{ p.floor }}</div>
+          <div class="price">{{ p.price }}$ <span style="font-size:16px;font-weight:500;color:#94a3b8;">/ თვე</span></div>
         </div>
       </article>
       {% endfor %}
     </div>
     {% else %}
-    <div class="empty">
-      <p>ჯერ არ არის განცხადებები.</p>
-    </div>
+    <p style="text-align:center;color:#94a3b8;padding:60px;">ჯერ არ არის განცხადებები.</p>
     {% endif %}
   </div>
+
+  <div class="wrap" style="padding-top:0;">
+    <h2 class="section-title">რატომ აირჩიო Georgia Rents</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>გამჭვირვალე ფასები</h3>
+        <p>ყველა განცხადებაში ნათლად მითითებულია ფასი და პირობები.</p>
+      </div>
+      <div class="feature">
+        <h3>მარტივი დამატება</h3>
+        <p>განათავსე შენი განცხადება რამდენიმე წუთში.</p>
+      </div>
+      <div class="feature">
+        <h3>მთელ საქართველოში</h3>
+        <p>ბათუმი, თბილისი, ქობულეთი და სხვა ქალაქები.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="font-size:18px;margin-bottom:8px;">Georgia Rents</p>
+    <p>georgiarents.ge · პრემიუმ გაქირავება საქართველოში</p>
+  </footer>
 </body>
 </html>
