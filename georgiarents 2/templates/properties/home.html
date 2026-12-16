@@ -1,56 +1,60 @@
-{% load static %}
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ka">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Georgia Rents — გაქირავება</title>
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Georgia Rents — გასაქირავებელი ქონება</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #172536; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
-    header { background: #fff; border-bottom: 1px solid #e3e8ee; padding: 16px 0; }
-    .brand { font-weight: 700; font-size: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #e3e8ee; }
-    .card img { width: 100%; height: 180px; object-fit: cover; }
-    .card-body { padding: 12px 16px; }
-    .price { font-weight: 700; font-size: 18px; color: #245B8F; }
-    .admin-link { float: right; font-size: 14px; color: #245B8F; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7fa; color: #1a1a1a; }
+    header { background: #fff; padding: 16px 24px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-weight: 700; font-size: 20px; color: #245B8F; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    .sub { color: #6B7785; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 16px; }
+    .district { color: #245B8F; font-size: 13px; font-weight: 600; }
+    .price { font-size: 20px; font-weight: 700; color: #245B8F; margin-top: 8px; }
+    .add-btn { display: inline-block; background: #245B8F; color: white; padding: 10px 16px; border-radius: 8px; text-decoration: none; margin-bottom: 20px; }
+    .empty { text-align: center; padding: 60px 20px; color: #6B7785; }
   </style>
 </head>
 <body>
-<header>
+  <header>
+    <div class="brand">GEORGIA RENTS</div>
+    <a href="/admin/" style="color:#245B8F;">ადმინ პანელი</a>
+  </header>
   <div class="wrap">
-    <span class="brand">GEORGIA RENTS</span>
-    <a class="admin-link" href="/admin/">ადმინ პანელი</a>
-  </div>
-</header>
-<main class="wrap">
-  <h1>გასაქირავებელი ქონება</h1>
-  <p>მხოლოდ გაქირავება · საქართველო</p>
+    <h1>გასაქირავებელი ქონება</h1>
+    <p class="sub">მხოლოდ გაქირავება · საქართველო</p>
+    <a class="add-btn" href="/add/">+ დაამატე განცხადება</a>
 
-  <div class="grid">
-    {% for p in listings %}
-    <article class="card">
-      {% if p.image %}
-        <img src="{{ p.image }}" alt="{{ p.title }}">
-      {% else %}
-        <div style="height:180px;background:#e3e8ee;display:grid;place-items:center;color:#6B7785;">ფოტო არ არის</div>
-      {% endif %}
-      <div class="card-body">
-        <div style="color:#245B8F;font-size:12px;font-weight:600;">{{ p.district }}</div>
-        <h3 style="margin:6px 0 8px;font-size:16px;">{{ p.title }}</h3>
-        <div style="font-size:13px;color:#6B7785;margin-bottom:10px;">
-          {{ p.area }} მ² · {{ p.rooms }} · {{ p.floor }}
+    {% if listings %}
+    <div class="grid">
+      {% for p in listings %}
+      <article class="card">
+        {% if p.image %}
+          <img src="{{ p.image }}" alt="{{ p.title }}">
+        {% else %}
+          <div style="height:200px;background:#e3e8ee;display:grid;place-items:center;color:#6B7785;">ფოტო არ არის</div>
+        {% endif %}
+        <div class="card-body">
+          <div class="district">{{ p.district }}</div>
+          <h3 style="margin:6px 0;">{{ p.title }}</h3>
+          <div style="font-size:14px;color:#6B7785;">{{ p.area }} მ² · {{ p.rooms }} ოთახი</div>
+          <div class="price">{{ p.price }}$ / თვე</div>
         </div>
-        <div class="price">{{ p.price_label }}</div>
-      </div>
-    </article>
-    {% empty %}
-    <p>ჯერ არ არის განცხადებები. შედი <a href="/admin/">ადმინ პანელში</a> და დაამატე.</p>
-    {% endfor %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+      <p>ჯერ არ არის განცხადებები.</p>
+    </div>
+    {% endif %}
   </div>
-</main>
 </body>
 </html>
